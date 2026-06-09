@@ -1,40 +1,22 @@
--- ============================================
--- SISTEM INVENTARIS BARANG
--- Database Schema untuk PostgreSQL
--- ============================================
-
--- Buat database (jalankan manual di psql)
--- CREATE DATABASE inventory_barang;
-
--- ============================================
--- TABEL: items
--- Menyimpan semua data barang inventaris
--- ============================================
 CREATE TABLE IF NOT EXISTS items (
-    id SERIAL PRIMARY KEY,                                          -- ID auto increment
-    kode_barang VARCHAR(20) UNIQUE NOT NULL,                        -- Kode unik: BRG-001, BRG-002
-    nama_barang VARCHAR(255) NOT NULL,                              -- Nama barang
-    kategori VARCHAR(100) NOT NULL,                                 -- Kategori: Elektronik, Furniture, ATK, Jaringan
-    jumlah_stok INTEGER NOT NULL DEFAULT 0 CHECK (jumlah_stok >= 0), -- Stok tidak boleh negatif
-    kondisi_barang VARCHAR(50) NOT NULL DEFAULT 'Baik',             -- Kondisi: Baik, Rusak, Maintenance
-    lokasi_barang VARCHAR(255) NOT NULL,                            -- Lokasi penyimpanan
-    tanggal_masuk DATE NOT NULL,                                    -- Tanggal barang masuk
-    harga_barang DECIMAL(15,2) NOT NULL DEFAULT 0 CHECK (harga_barang >= 0), -- Harga barang
-    deskripsi_barang TEXT,                                          -- Deskripsi opsional
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP                  -- Waktu data dibuat
+    id SERIAL PRIMARY KEY,
+    kode_barang VARCHAR(20) UNIQUE NOT NULL,
+    nama_barang VARCHAR(255) NOT NULL,
+    kategori VARCHAR(100) NOT NULL,
+    jumlah_stok INTEGER NOT NULL DEFAULT 0 CHECK (jumlah_stok >= 0),
+    kondisi_barang VARCHAR(50) NOT NULL DEFAULT 'Baik',
+    lokasi_barang VARCHAR(255) NOT NULL,
+    tanggal_masuk DATE NOT NULL,
+    harga_barang DECIMAL(15,2) NOT NULL DEFAULT 0 CHECK (harga_barang >= 0),
+    deskripsi_barang TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- ============================================
--- INDEX untuk performa pencarian
--- ============================================
 CREATE INDEX IF NOT EXISTS idx_items_kode ON items(kode_barang);
 CREATE INDEX IF NOT EXISTS idx_items_nama ON items(nama_barang);
 CREATE INDEX IF NOT EXISTS idx_items_kategori ON items(kategori);
 CREATE INDEX IF NOT EXISTS idx_items_kondisi ON items(kondisi_barang);
 
--- ============================================
--- DATA CONTOH (Sample Data)
--- ============================================
 INSERT INTO items (kode_barang, nama_barang, kategori, jumlah_stok, kondisi_barang, lokasi_barang, tanggal_masuk, harga_barang, deskripsi_barang) VALUES
 ('BRG-001', 'Laptop ASUS VivoBook', 'Elektronik', 10, 'Baik', 'Lab Komputer', '2024-01-15', 8500000.00, 'Laptop untuk praktikum mahasiswa'),
 ('BRG-002', 'Monitor LG 24 inch', 'Elektronik', 15, 'Baik', 'Lab Komputer', '2024-01-20', 2500000.00, 'Monitor tambahan untuk lab'),

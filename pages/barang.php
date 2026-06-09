@@ -1,90 +1,54 @@
 <?php
-/**
- * ============================================
- * HALAMAN DATA BARANG
- * ============================================
- * Menampilkan semua data barang dengan fitur:
- * - Search (nama, kode, kategori)
- * - Filter (kategori, kondisi)
- * - Pagination (10 per halaman)
- * - Sorting (kode, nama, stok, tanggal)
- * - Aksi: Detail, Edit, Hapus
- * ============================================
- */
 
-// ============================================
-// KONFIGURASI PAGINATION
-// ============================================
-$per_page = 10; // Jumlah data per halaman
+$per_page = 10;
 $current_page_num = isset($_GET['hal']) ? max(1, (int)$_GET['hal']) : 1;
 $offset = ($current_page_num - 1) * $per_page;
 
-// ============================================
-// AMBIL PARAMETER SEARCH & FILTER
-// ============================================
 $search = isset($_GET['search']) ? trim($_GET['search']) : '';
 $filter_kategori = isset($_GET['kategori']) ? trim($_GET['kategori']) : '';
 $filter_kondisi = isset($_GET['kondisi']) ? trim($_GET['kondisi']) : '';
 
-// ============================================
-// AMBIL PARAMETER SORTING
-// ============================================
 $sort_column = isset($_GET['sort']) ? $_GET['sort'] : 'created_at';
 $sort_order = isset($_GET['order']) ? $_GET['order'] : 'DESC';
 
-// Whitelist kolom yang bisa di-sort (keamanan)
 $allowed_sort = ['kode_barang', 'nama_barang', 'jumlah_stok', 'tanggal_masuk', 'created_at', 'harga_barang'];
 if (!in_array($sort_column, $allowed_sort)) {
     $sort_column = 'created_at';
 }
 $sort_order = strtoupper($sort_order) === 'ASC' ? 'ASC' : 'DESC';
 
-// ============================================
-// BUILD QUERY DENGAN FILTER
-// ============================================
 $where_clauses = [];
 $params = [];
 
-// Search: nama_barang, kode_barang, atau kategori
 if ($search !== '') {
     $where_clauses[] = "(nama_barang ILIKE :search OR kode_barang ILIKE :search OR kategori ILIKE :search)";
     $params[':search'] = '%' . $search . '%';
 }
 
-// Filter: kategori
 if ($filter_kategori !== '') {
     $where_clauses[] = "kategori = :kategori";
     $params[':kategori'] = $filter_kategori;
 }
 
-// Filter: kondisi
 if ($filter_kondisi !== '') {
     $where_clauses[] = "kondisi_barang = :kondisi";
     $params[':kondisi'] = $filter_kondisi;
 }
 
-// Gabungkan WHERE clauses
 $where_sql = '';
 if (!empty($where_clauses)) {
     $where_sql = 'WHERE ' . implode(' AND ', $where_clauses);
 }
 
-// ============================================
-// HITUNG TOTAL DATA (untuk pagination)
-// ============================================
 $count_sql = "SELECT COUNT(*) as total FROM items {$where_sql}";
 $stmt = $pdo->prepare($count_sql);
 $stmt->execute($params);
 $total_data = $stmt->fetch()['total'];
 $total_pages = ceil($total_data / $per_page);
 
-// ============================================
-// QUERY DATA BARANG
-// ============================================
 $sql = "SELECT * FROM items {$where_sql} ORDER BY {$sort_column} {$sort_order} LIMIT :limit OFFSET :offset";
 $stmt = $pdo->prepare($sql);
 
-// Bind parameter filter
 foreach ($params as $key => $value) {
     $stmt->bindValue($key, $value);
 }
@@ -93,21 +57,15 @@ $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 $items = $stmt->fetchAll();
 
-// ============================================
-// AMBIL DAFTAR KATEGORI UNIK (untuk filter)
-// ============================================
 $stmt_kat = $pdo->query("SELECT DISTINCT kategori FROM items ORDER BY kategori");
 $kategori_list = $stmt_kat->fetchAll(PDO::FETCH_COLUMN);
 
-// ============================================
-// FUNGSI HELPER: Build URL sorting
-// ============================================
 function sortUrl($column, $current_sort, $current_order) {
     $new_order = ($current_sort === $column && $current_order === 'ASC') ? 'DESC' : 'ASC';
     $params = $_GET;
     $params['sort'] = $column;
     $params['order'] = $new_order;
-    unset($params['hal']); // Reset ke halaman 1
+    unset($params['hal']);
     return 'index.php?' . http_build_query($params);
 }
 
@@ -117,7 +75,6 @@ function sortIcon($column, $current_sort, $current_order) {
 }
 ?>
 
-<!-- Page Header -->
 <div class="page-header d-flex justify-content-between align-items-start flex-wrap gap-2">
     <div>
         <h1><i class="bi bi-box-seam me-2 text-primary-custom"></i>Data Barang</h1>
@@ -133,25 +90,20 @@ function sortIcon($column, $current_sort, $current_order) {
     </a>
 </div>
 
-<!-- ============================================
-     SEARCH & FILTER BAR
-     ============================================ -->
 <div class="search-filter-bar">
     <form method="GET" action="index.php" class="row g-2 align-items-end">
         <input type="hidden" name="page" value="barang">
-        
-        <!-- Search Input -->
+
         <div class="col-md-4">
             <label class="form-label fs-sm">Cari Barang</label>
             <div class="input-group">
                 <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
-                <input type="text" name="search" class="form-control" 
-                       placeholder="Cari nama, kode, atau kategori..." 
+                <input type="text" name="search" class="form-control"
+                       placeholder="Cari nama, kode, atau kategori..."
                        value="<?= htmlspecialchars($search) ?>">
             </div>
         </div>
-        
-        <!-- Filter Kategori -->
+
         <div class="col-md-3">
             <label class="form-label fs-sm">Kategori</label>
             <select name="kategori" class="form-select">
@@ -163,8 +115,7 @@ function sortIcon($column, $current_sort, $current_order) {
                 <?php endforeach; ?>
             </select>
         </div>
-        
-        <!-- Filter Kondisi -->
+
         <div class="col-md-2">
             <label class="form-label fs-sm">Kondisi</label>
             <select name="kondisi" class="form-select">
@@ -174,8 +125,7 @@ function sortIcon($column, $current_sort, $current_order) {
                 <option value="Maintenance" <?= $filter_kondisi === 'Maintenance' ? 'selected' : '' ?>>Maintenance</option>
             </select>
         </div>
-        
-        <!-- Tombol Filter -->
+
         <div class="col-md-3 d-flex gap-2">
             <button type="submit" class="btn btn-primary">
                 <i class="bi bi-funnel me-1"></i> Filter
@@ -187,9 +137,6 @@ function sortIcon($column, $current_sort, $current_order) {
     </form>
 </div>
 
-<!-- ============================================
-     TABEL DATA BARANG
-     ============================================ -->
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
         <h6 class="mb-0 fw-600">
@@ -224,9 +171,9 @@ function sortIcon($column, $current_sort, $current_order) {
                     </tr>
                 </thead>
                 <tbody>
-                    <?php 
+                    <?php
                     $no = $offset + 1;
-                    foreach ($items as $item): 
+                    foreach ($items as $item):
                     ?>
                     <tr>
                         <td class="text-muted"><?= $no++ ?></td>
@@ -238,7 +185,7 @@ function sortIcon($column, $current_sort, $current_order) {
                         <td>
                             <?php if ($item['jumlah_stok'] < 5): ?>
                                 <span class="text-danger fw-600">
-                                    <?= $item['jumlah_stok'] ?> 
+                                    <?= $item['jumlah_stok'] ?>
                                     <i class="bi bi-exclamation-triangle-fill" title="Stok menipis!"></i>
                                 </span>
                             <?php else: ?>
@@ -262,19 +209,19 @@ function sortIcon($column, $current_sort, $current_order) {
                             <small><?= date('d/m/Y', strtotime($item['tanggal_masuk'])) ?></small>
                         </td>
                         <td class="text-center">
-                            <!-- Tombol Detail -->
-                            <a href="index.php?page=detail_barang&id=<?= $item['id'] ?>" 
+
+                            <a href="index.php?page=detail_barang&id=<?= $item['id'] ?>"
                                class="btn btn-action btn-outline-info" title="Detail">
                                 <i class="bi bi-eye"></i>
                             </a>
-                            <!-- Tombol Edit -->
-                            <a href="index.php?page=edit_barang&id=<?= $item['id'] ?>" 
+
+                            <a href="index.php?page=edit_barang&id=<?= $item['id'] ?>"
                                class="btn btn-action btn-outline-warning" title="Edit">
                                 <i class="bi bi-pencil"></i>
                             </a>
-                            <!-- Tombol Hapus -->
-                            <button type="button" 
-                                    class="btn btn-action btn-outline-danger" 
+
+                            <button type="button"
+                                    class="btn btn-action btn-outline-danger"
                                     title="Hapus"
                                     onclick="konfirmasiHapus(<?= $item['id'] ?>, '<?= htmlspecialchars($item['nama_barang'], ENT_QUOTES) ?>')">
                                 <i class="bi bi-trash"></i>
@@ -285,10 +232,7 @@ function sortIcon($column, $current_sort, $current_order) {
                 </tbody>
             </table>
         </div>
-        
-        <!-- ============================================
-             PAGINATION
-             ============================================ -->
+
         <?php if ($total_pages > 1): ?>
         <div class="d-flex justify-content-between align-items-center px-3 py-3">
             <div class="text-muted fs-sm">
@@ -296,7 +240,7 @@ function sortIcon($column, $current_sort, $current_order) {
             </div>
             <nav>
                 <ul class="pagination pagination-sm mb-0">
-                    <!-- Tombol Previous -->
+
                     <li class="page-item <?= $current_page_num <= 1 ? 'disabled' : '' ?>">
                         <?php
                         $prev_params = $_GET;
@@ -306,12 +250,11 @@ function sortIcon($column, $current_sort, $current_order) {
                             <i class="bi bi-chevron-left"></i>
                         </a>
                     </li>
-                    
-                    <!-- Nomor Halaman -->
+
                     <?php
                     $start_page = max(1, $current_page_num - 2);
                     $end_page = min($total_pages, $current_page_num + 2);
-                    
+
                     for ($i = $start_page; $i <= $end_page; $i++):
                         $page_params = $_GET;
                         $page_params['hal'] = $i;
@@ -320,8 +263,7 @@ function sortIcon($column, $current_sort, $current_order) {
                         <a class="page-link" href="index.php?<?= http_build_query($page_params) ?>"><?= $i ?></a>
                     </li>
                     <?php endfor; ?>
-                    
-                    <!-- Tombol Next -->
+
                     <li class="page-item <?= $current_page_num >= $total_pages ? 'disabled' : '' ?>">
                         <?php
                         $next_params = $_GET;
@@ -335,9 +277,9 @@ function sortIcon($column, $current_sort, $current_order) {
             </nav>
         </div>
         <?php endif; ?>
-        
+
         <?php else: ?>
-        <!-- Empty State -->
+
         <div class="empty-state">
             <i class="bi bi-search"></i>
             <h5>Data Tidak Ditemukan</h5>
@@ -356,9 +298,6 @@ function sortIcon($column, $current_sort, $current_order) {
     </div>
 </div>
 
-<!-- ============================================
-     MODAL KONFIRMASI HAPUS
-     ============================================ -->
 <div class="modal fade" id="modalHapus" tabindex="-1" aria-labelledby="modalHapusLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">

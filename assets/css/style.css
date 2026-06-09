@@ -1,28 +1,13 @@
-/**
- * ============================================
- * SISTEM INVENTARIS BARANG
- * Custom Stylesheet
- * ============================================
- * Tema: Biru - Putih - Abu
- * Font: Inter (Google Fonts)
- * ============================================
- */
-
-/* ============================================
-   CSS VARIABLES (Design Tokens)
-   ============================================ */
 :root {
-    /* Warna Utama */
+
     --primary: #2563EB;
     --primary-dark: #1D4ED8;
     --primary-light: #3B82F6;
     --primary-soft: #EFF6FF;
-    
-    /* Warna Sekunder */
+
     --secondary: #64748B;
     --secondary-light: #94A3B8;
-    
-    /* Warna Status */
+
     --success: #10B981;
     --success-soft: #D1FAE5;
     --danger: #EF4444;
@@ -31,48 +16,37 @@
     --warning-soft: #FEF3C7;
     --info: #06B6D4;
     --info-soft: #CFFAFE;
-    
-    /* Warna Background */
+
     --bg-body: #F1F5F9;
     --bg-white: #FFFFFF;
     --bg-card: #FFFFFF;
-    
-    /* Warna Teks */
+
     --text-dark: #1E293B;
     --text-muted: #64748B;
     --text-light: #94A3B8;
-    
-    /* Warna Border */
+
     --border-color: #E2E8F0;
     --border-light: #F1F5F9;
-    
-    /* Sidebar */
+
     --sidebar-width: 260px;
     --sidebar-bg: #1E293B;
     --sidebar-text: #CBD5E1;
     --sidebar-active: #2563EB;
-    
-    /* Navbar */
+
     --navbar-height: 64px;
     --navbar-bg: #1E293B;
-    
-    /* Shadows */
+
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
     --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
     --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
-    
-    /* Border Radius */
+
     --radius: 8px;
     --radius-lg: 12px;
     --radius-xl: 16px;
-    
-    /* Transition */
+
     --transition: all 0.3s ease;
 }
 
-/* ============================================
-   RESET & BASE STYLES
-   ============================================ */
 * {
     margin: 0;
     padding: 0;
@@ -88,9 +62,6 @@ body {
     overflow-x: hidden;
 }
 
-/* ============================================
-   NAVBAR STYLES
-   ============================================ */
 .main-navbar {
     background: linear-gradient(135deg, var(--navbar-bg) 0%, #0F172A 100%);
     height: var(--navbar-height);
@@ -121,9 +92,6 @@ body {
     background: rgba(255, 255, 255, 0.1);
 }
 
-/* ============================================
-   SIDEBAR STYLES
-   ============================================ */
 .sidebar {
     position: fixed;
     top: var(--navbar-height);
@@ -201,7 +169,6 @@ body {
     margin-top: auto;
 }
 
-/* Sidebar Overlay (Mobile) */
 .sidebar-overlay {
     display: none;
     position: fixed;
@@ -214,9 +181,6 @@ body {
     backdrop-filter: blur(2px);
 }
 
-/* ============================================
-   MAIN CONTENT AREA
-   ============================================ */
 .main-content {
     margin-left: var(--sidebar-width);
     margin-top: var(--navbar-height);
@@ -225,9 +189,6 @@ body {
     padding-bottom: 2rem;
 }
 
-/* ============================================
-   FOOTER
-   ============================================ */
 .main-footer {
     margin-left: var(--sidebar-width);
     border-top: 1px solid var(--border-color);
@@ -235,9 +196,6 @@ body {
     transition: var(--transition);
 }
 
-/* ============================================
-   CARD STYLES
-   ============================================ */
 .card {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
@@ -257,7 +215,6 @@ body {
     font-weight: 600;
 }
 
-/* Stat Cards (Dashboard) */
 .stat-card {
     border: none;
     border-radius: var(--radius-lg);
@@ -306,7 +263,6 @@ body {
     letter-spacing: 0.5px;
 }
 
-/* Variasi warna stat cards */
 .stat-card.card-primary::before { background: var(--primary); }
 .stat-card.card-primary .stat-icon { background: var(--primary-soft); color: var(--primary); }
 
@@ -325,9 +281,6 @@ body {
 .stat-card.card-secondary::before { background: var(--secondary); }
 .stat-card.card-secondary .stat-icon { background: #F1F5F9; color: var(--secondary); }
 
-/* ============================================
-   TABLE STYLES
-   ============================================ */
 .table {
     margin-bottom: 0;
 }
@@ -363,7 +316,6 @@ body {
     border-bottom: none;
 }
 
-/* Sortable table headers */
 .sortable {
     cursor: pointer;
     user-select: none;
@@ -380,9 +332,6 @@ body {
     opacity: 0.5;
 }
 
-/* ============================================
-   BADGE STYLES
-   ============================================ */
 .badge-kondisi {
     padding: 0.35rem 0.75rem;
     border-radius: 50px;
@@ -415,9 +364,6 @@ body {
     color: var(--primary);
 }
 
-/* ============================================
-   BUTTON STYLES
-   ============================================ */
 .btn {
     border-radius: var(--radius);
     font-weight: 500;
@@ -463,9 +409,6 @@ body {
     transform: translateY(-2px);
 }
 
-/* ============================================
-   FORM STYLES
-   ============================================ */
 .form-control, .form-select {
     border-radius: var(--radius);
     border: 1.5px solid var(--border-color);
@@ -492,9 +435,6 @@ body {
     color: var(--text-muted);
 }
 
-/* ============================================
-   SEARCH & FILTER BAR
-   ============================================ */
 .search-filter-bar {
     background: var(--bg-white);
     border-radius: var(--radius-lg);
@@ -504,9 +444,6 @@ body {
     margin-bottom: 1.25rem;
 }
 
-/* ============================================
-   PAGE HEADER
-   ============================================ */
 .page-header {
     margin-bottom: 1.5rem;
 }
@@ -534,9 +471,6 @@ body {
     color: var(--text-muted);
 }
 
-/* ============================================
-   PAGINATION
-   ============================================ */
 .pagination .page-link {
     border-radius: var(--radius);
     margin: 0 2px;
@@ -565,9 +499,6 @@ body {
     background: var(--bg-body);
 }
 
-/* ============================================
-   ALERT STYLES
-   ============================================ */
 .alert {
     border-radius: var(--radius);
     border: none;
@@ -597,9 +528,6 @@ body {
     color: #DC2626;
 }
 
-/* ============================================
-   MODAL STYLES
-   ============================================ */
 .modal-content {
     border-radius: var(--radius-lg);
     border: none;
@@ -616,9 +544,6 @@ body {
     padding: 1rem 1.25rem;
 }
 
-/* ============================================
-   DETAIL PAGE
-   ============================================ */
 .detail-item {
     padding: 0.75rem 0;
     border-bottom: 1px solid var(--border-light);
@@ -642,9 +567,6 @@ body {
     font-weight: 500;
 }
 
-/* ============================================
-   LAPORAN PAGE
-   ============================================ */
 .report-card {
     text-align: center;
     padding: 1.5rem;
@@ -662,9 +584,6 @@ body {
     margin-top: 0.25rem;
 }
 
-/* ============================================
-   EMPTY STATE
-   ============================================ */
 .empty-state {
     text-align: center;
     padding: 3rem 1rem;
@@ -682,53 +601,44 @@ body {
     margin-bottom: 0.5rem;
 }
 
-/* ============================================
-   RESPONSIVE DESIGN
-   ============================================ */
-
-/* Tablet dan ke bawah */
 @media (max-width: 991.98px) {
     .sidebar {
         transform: translateX(-100%);
     }
-    
+
     .sidebar.show {
         transform: translateX(0);
     }
-    
+
     .sidebar-overlay.show {
         display: block;
     }
-    
+
     .main-content,
     .main-footer {
         margin-left: 0;
     }
 }
 
-/* Mobile */
 @media (max-width: 767.98px) {
     .stat-card .stat-value {
         font-size: 1.4rem;
     }
-    
+
     .page-header h1 {
         font-size: 1.25rem;
     }
-    
+
     .table-responsive {
         font-size: 0.8rem;
     }
-    
+
     .btn-action {
         width: 28px;
         height: 28px;
     }
 }
 
-/* ============================================
-   PRINT STYLES
-   ============================================ */
 @media print {
     .sidebar,
     .main-navbar,
@@ -738,27 +648,27 @@ body {
     .alert {
         display: none !important;
     }
-    
+
     .main-content,
     .main-footer {
         margin-left: 0 !important;
         margin-top: 0 !important;
     }
-    
+
     .card {
         box-shadow: none !important;
         border: 1px solid #ddd !important;
     }
-    
+
     body {
         background: white !important;
         font-size: 12px;
     }
-    
+
     .stat-card:hover {
         transform: none;
     }
-    
+
     .print-title {
         display: block !important;
         text-align: center;
@@ -766,7 +676,7 @@ body {
         font-weight: 700;
         margin-bottom: 0.5rem;
     }
-    
+
     .print-subtitle {
         display: block !important;
         text-align: center;
@@ -781,9 +691,6 @@ body {
     display: none;
 }
 
-/* ============================================
-   SCROLLBAR CUSTOM
-   ============================================ */
 .sidebar::-webkit-scrollbar {
     width: 4px;
 }
@@ -801,9 +708,6 @@ body {
     background: rgba(255, 255, 255, 0.2);
 }
 
-/* ============================================
-   UTILITY CLASSES
-   ============================================ */
 .text-primary-custom {
     color: var(--primary) !important;
 }

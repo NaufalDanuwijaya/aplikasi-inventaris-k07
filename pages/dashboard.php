@@ -1,47 +1,27 @@
 <?php
-/**
- * ============================================
- * HALAMAN DASHBOARD
- * ============================================
- * Menampilkan ringkasan statistik inventaris
- * dan tabel barang terbaru.
- * ============================================
- */
 
-// ============================================
-// QUERY STATISTIK
-// ============================================
-
-// Total Barang (jumlah jenis barang)
 $stmt = $pdo->query("SELECT COUNT(*) as total FROM items");
 $total_barang = $stmt->fetch()['total'];
 
-// Total Stok (jumlah semua stok)
 $stmt = $pdo->query("SELECT COALESCE(SUM(jumlah_stok), 0) as total FROM items");
 $total_stok = $stmt->fetch()['total'];
 
-// Barang Kondisi Baik
 $stmt = $pdo->query("SELECT COUNT(*) as total FROM items WHERE kondisi_barang = 'Baik'");
 $barang_baik = $stmt->fetch()['total'];
 
-// Barang Kondisi Rusak
 $stmt = $pdo->query("SELECT COUNT(*) as total FROM items WHERE kondisi_barang = 'Rusak'");
 $barang_rusak = $stmt->fetch()['total'];
 
-// Barang Kondisi Maintenance
 $stmt = $pdo->query("SELECT COUNT(*) as total FROM items WHERE kondisi_barang = 'Maintenance'");
 $barang_maintenance = $stmt->fetch()['total'];
 
-// Barang Stok Menipis (< 5)
 $stmt = $pdo->query("SELECT COUNT(*) as total FROM items WHERE jumlah_stok < 5");
 $stok_menipis = $stmt->fetch()['total'];
 
-// 5 Barang Terbaru
 $stmt = $pdo->query("SELECT * FROM items ORDER BY created_at DESC LIMIT 5");
 $barang_terbaru = $stmt->fetchAll();
 ?>
 
-<!-- Page Header -->
 <div class="page-header">
     <h1><i class="bi bi-speedometer2 me-2 text-primary-custom"></i>Dashboard</h1>
     <nav aria-label="breadcrumb">
@@ -51,12 +31,8 @@ $barang_terbaru = $stmt->fetchAll();
     </nav>
 </div>
 
-<!-- ============================================
-     STATISTIK CARDS
-     6 kartu menampilkan ringkasan data
-     ============================================ -->
 <div class="row g-3 mb-4">
-    <!-- Card: Total Barang -->
+
     <div class="col-xl-4 col-md-6">
         <div class="card stat-card card-primary">
             <div class="card-body d-flex align-items-center justify-content-between p-3">
@@ -70,8 +46,7 @@ $barang_terbaru = $stmt->fetchAll();
             </div>
         </div>
     </div>
-    
-    <!-- Card: Total Stok -->
+
     <div class="col-xl-4 col-md-6">
         <div class="card stat-card card-info">
             <div class="card-body d-flex align-items-center justify-content-between p-3">
@@ -85,8 +60,7 @@ $barang_terbaru = $stmt->fetchAll();
             </div>
         </div>
     </div>
-    
-    <!-- Card: Barang Baik -->
+
     <div class="col-xl-4 col-md-6">
         <div class="card stat-card card-success">
             <div class="card-body d-flex align-items-center justify-content-between p-3">
@@ -100,8 +74,7 @@ $barang_terbaru = $stmt->fetchAll();
             </div>
         </div>
     </div>
-    
-    <!-- Card: Barang Rusak -->
+
     <div class="col-xl-4 col-md-6">
         <div class="card stat-card card-danger">
             <div class="card-body d-flex align-items-center justify-content-between p-3">
@@ -115,8 +88,7 @@ $barang_terbaru = $stmt->fetchAll();
             </div>
         </div>
     </div>
-    
-    <!-- Card: Barang Maintenance -->
+
     <div class="col-xl-4 col-md-6">
         <div class="card stat-card card-warning">
             <div class="card-body d-flex align-items-center justify-content-between p-3">
@@ -130,8 +102,7 @@ $barang_terbaru = $stmt->fetchAll();
             </div>
         </div>
     </div>
-    
-    <!-- Card: Stok Menipis -->
+
     <div class="col-xl-4 col-md-6">
         <div class="card stat-card card-secondary">
             <div class="card-body d-flex align-items-center justify-content-between p-3">
@@ -147,10 +118,6 @@ $barang_terbaru = $stmt->fetchAll();
     </div>
 </div>
 
-<!-- ============================================
-     TABEL BARANG TERBARU
-     Menampilkan 5 barang terakhir ditambahkan
-     ============================================ -->
 <div class="card">
     <div class="card-header d-flex align-items-center justify-content-between">
         <h6 class="mb-0 fw-600">

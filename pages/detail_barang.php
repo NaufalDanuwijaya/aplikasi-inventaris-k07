@@ -1,16 +1,5 @@
 <?php
-/**
- * ============================================
- * HALAMAN DETAIL BARANG
- * ============================================
- * Menampilkan semua informasi lengkap
- * tentang satu barang tertentu.
- * ============================================
- */
 
-// ============================================
-// AMBIL ID BARANG DARI URL
-// ============================================
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
 if ($id <= 0) {
@@ -19,27 +8,21 @@ if ($id <= 0) {
     exit;
 }
 
-// ============================================
-// QUERY DATA BARANG
-// ============================================
 $stmt = $pdo->prepare("SELECT * FROM items WHERE id = :id");
 $stmt->execute([':id' => $id]);
 $item = $stmt->fetch();
 
-// Jika barang tidak ditemukan
 if (!$item) {
     $_SESSION['error'] = 'Data barang tidak ditemukan.';
     header('Location: index.php?page=barang');
     exit;
 }
 
-// Tentukan class badge kondisi
 $badge_class = 'badge-baik';
 if ($item['kondisi_barang'] === 'Rusak') $badge_class = 'badge-rusak';
 if ($item['kondisi_barang'] === 'Maintenance') $badge_class = 'badge-maintenance';
 ?>
 
-<!-- Page Header -->
 <div class="page-header d-flex justify-content-between align-items-start flex-wrap gap-2">
     <div>
         <h1><i class="bi bi-info-circle me-2 text-primary-custom"></i>Detail Barang</h1>
@@ -61,11 +44,8 @@ if ($item['kondisi_barang'] === 'Maintenance') $badge_class = 'badge-maintenance
     </div>
 </div>
 
-<!-- ============================================
-     DETAIL CARD
-     ============================================ -->
 <div class="row g-4">
-    <!-- Kolom Kiri: Info Utama -->
+
     <div class="col-lg-8">
         <div class="card">
             <div class="card-header">
@@ -76,7 +56,7 @@ if ($item['kondisi_barang'] === 'Maintenance') $badge_class = 'badge-maintenance
             </div>
             <div class="card-body">
                 <div class="row">
-                    <!-- Kode Barang -->
+
                     <div class="col-md-6">
                         <div class="detail-item">
                             <div class="detail-label">Kode Barang</div>
@@ -85,16 +65,14 @@ if ($item['kondisi_barang'] === 'Maintenance') $badge_class = 'badge-maintenance
                             </div>
                         </div>
                     </div>
-                    
-                    <!-- Nama Barang -->
+
                     <div class="col-md-6">
                         <div class="detail-item">
                             <div class="detail-label">Nama Barang</div>
                             <div class="detail-value"><?= htmlspecialchars($item['nama_barang']) ?></div>
                         </div>
                     </div>
-                    
-                    <!-- Kategori -->
+
                     <div class="col-md-6">
                         <div class="detail-item">
                             <div class="detail-label">Kategori</div>
@@ -103,8 +81,7 @@ if ($item['kondisi_barang'] === 'Maintenance') $badge_class = 'badge-maintenance
                             </div>
                         </div>
                     </div>
-                    
-                    <!-- Jumlah Stok -->
+
                     <div class="col-md-6">
                         <div class="detail-item">
                             <div class="detail-label">Jumlah Stok</div>
@@ -121,8 +98,7 @@ if ($item['kondisi_barang'] === 'Maintenance') $badge_class = 'badge-maintenance
                             </div>
                         </div>
                     </div>
-                    
-                    <!-- Kondisi -->
+
                     <div class="col-md-6">
                         <div class="detail-item">
                             <div class="detail-label">Kondisi</div>
@@ -133,8 +109,7 @@ if ($item['kondisi_barang'] === 'Maintenance') $badge_class = 'badge-maintenance
                             </div>
                         </div>
                     </div>
-                    
-                    <!-- Lokasi -->
+
                     <div class="col-md-6">
                         <div class="detail-item">
                             <div class="detail-label">Lokasi</div>
@@ -144,8 +119,7 @@ if ($item['kondisi_barang'] === 'Maintenance') $badge_class = 'badge-maintenance
                             </div>
                         </div>
                     </div>
-                    
-                    <!-- Tanggal Masuk -->
+
                     <div class="col-md-6">
                         <div class="detail-item">
                             <div class="detail-label">Tanggal Masuk</div>
@@ -155,8 +129,7 @@ if ($item['kondisi_barang'] === 'Maintenance') $badge_class = 'badge-maintenance
                             </div>
                         </div>
                     </div>
-                    
-                    <!-- Harga Barang -->
+
                     <div class="col-md-6">
                         <div class="detail-item">
                             <div class="detail-label">Harga Barang</div>
@@ -165,8 +138,7 @@ if ($item['kondisi_barang'] === 'Maintenance') $badge_class = 'badge-maintenance
                             </div>
                         </div>
                     </div>
-                    
-                    <!-- Deskripsi -->
+
                     <div class="col-12">
                         <div class="detail-item">
                             <div class="detail-label">Deskripsi</div>
@@ -179,8 +151,7 @@ if ($item['kondisi_barang'] === 'Maintenance') $badge_class = 'badge-maintenance
             </div>
         </div>
     </div>
-    
-    <!-- Kolom Kanan: Info Sistem -->
+
     <div class="col-lg-4">
         <div class="card">
             <div class="card-header">

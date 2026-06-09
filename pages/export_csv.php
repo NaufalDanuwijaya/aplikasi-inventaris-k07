@@ -1,38 +1,17 @@
 <?php
-/**
- * ============================================
- * EXPORT DATA KE CSV
- * ============================================
- * Mengunduh semua data barang dalam format CSV.
- * File langsung didownload oleh browser.
- * ============================================
- */
 
-// ============================================
-// QUERY SEMUA DATA BARANG
-// ============================================
 $stmt = $pdo->query("SELECT * FROM items ORDER BY kode_barang ASC");
 $items = $stmt->fetchAll();
 
-// ============================================
-// SET HEADER UNTUK DOWNLOAD CSV
-// ============================================
 $filename = 'laporan_inventaris_' . date('Y-m-d_His') . '.csv';
 
 header('Content-Type: text/csv; charset=utf-8');
 header('Content-Disposition: attachment; filename="' . $filename . '"');
 
-// ============================================
-// TULIS DATA KE CSV
-// ============================================
-
-// Buka output stream
 $output = fopen('php://output', 'w');
 
-// BOM untuk Excel agar support karakter Indonesia
 fprintf($output, chr(0xEF) . chr(0xBB) . chr(0xBF));
 
-// Tulis header kolom
 fputcsv($output, [
     'No',
     'Kode Barang',
@@ -47,7 +26,6 @@ fputcsv($output, [
     'Dibuat Pada'
 ], ';');
 
-// Tulis data baris per baris
 $no = 1;
 foreach ($items as $item) {
     fputcsv($output, [
@@ -65,5 +43,4 @@ foreach ($items as $item) {
     ], ';');
 }
 
-// Tutup output stream
 fclose($output);
